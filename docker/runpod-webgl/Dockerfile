@@ -19,12 +19,12 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/*
 
-RUN mkdir -p /workspace/out /workspace/logs /workspace/scripts /tmp/xdg \
+RUN mkdir -p /workspace/out /workspace/logs /tmp/xdg \
     && chmod 1777 /tmp/xdg
 
 WORKDIR /workspace
-COPY scripts/ /workspace/scripts/
-RUN chmod +x /workspace/scripts/*.sh
+COPY scripts/ /opt/stik-scripts/
+RUN chmod +x /opt/stik-scripts/*.sh
 
 EXPOSE 8888 19123
-CMD ["/workspace/scripts/start.sh"]
+CMD ["/opt/stik-scripts/start.sh"]
